@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} Checkout || Homecooked Heaven {% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Checkout</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Dish</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dish in cart %}
+            <tr data-id="{{ dish.id }}">
+                <td><img src="{{ dish.dish.image.url }}" alt="{{ dish.dish.title }}" width="50"></td>
+                <td>{{ dish.dish.title }}</td>
+                <td class="unit-price">{{ dish.dish.price }}</td>
+                <td>
+                    <button class="btn btn-sm btn-primary decrease">-</button>
+                    <span class="quantity">{{ dish.quantity }}</span>
+                    <button class="btn btn-sm btn-primary increase">+</button>
+                </td>
+                <td class="total-price">{{ dish.price }}</td>
+                <td>
+                    <button class="btn btn-danger btn-sm remove">Remove</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h4>Total: <span id="grand-total">{{ total_price }}</span></h4>
+    <button id="place-order" class="btn btn-success">Place Order</button>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        function getCSRFToken() {
+            return document.cookie.split('; ').find(row => row.startsWith('csrftoken='))?.split('=')[1];
+        }
+
+        $(".increase, .decrease").click(function() {
+            let row = $(this).closest("tr");
+            let id = row.data("id");
+            let quantityElem = row.find(".quantity");
+            let unitPrice = parseFloat(row.find(".unit-price").text());
+            let newQuantity = parseInt(quantityElem.text());
+            
+            if ($(this).hasClass("increase")) {
+                newQuantity++;
+            } else if (newQuantity > 1) {
+                newQuantity--;
+            }
+
+            $.ajax({
+                url: "/customer/update-quantity/",
+                type: "POST",
+                data: { dish_id: id, quantity: newQuantity },
+                headers: { "X-CSRFToken": getCSRFToken() },
+                success: function(response) {
+                    if (response.success) {
+                        quantityElem.text(newQuantity);
+                        row.find(".total-price").text((unitPrice * newQuantity).toFixed(2));
+                        $("#grand-total").text(response.total_price.toFixed(2));
+                    }
+                },
+                error: function() {
+                    alert("Failed to update quantity. Please try again.");
+                }
+            });
+        });
+
+        $(".remove").click(function() {
+            let row = $(this).closest("tr");
+            let id = row.data("id");
+            
+            $.ajax({
+                url: "/customer/remove-item/",
+                type: "POST",
+                data: { dish_id: id },
+                headers: { "X-CSRFToken": getCSRFToken() },
+                success: function(response) {
+                    if (response.success) {
+                        row.remove();
+                        $("#grand-total").text(response.total_price.toFixed(2));
+                    } else {
+                        alert(response.message);
+                    }
+                },
+                error: function() {
+                    alert("Failed to remove item. Please try again.");
+                }
+            });
+        });
+
+        $("#place-order").click(function() {
+            $.ajax({
+                url: "/customer/place-order/",
+                type: "POST",
+                headers: { "X-CSRFToken": getCSRFToken() },
+                success: function(response) {
+                    if (response.success) {
+                        alert(response.message);
+                        window.location.href = response.redirect_url;  // Redirect to 'my_order'
+                    } else {
+                        alert(response.message);
+                    }
+                },
+                error: function() {
+                    alert("Failed to place order. Please try again.");
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

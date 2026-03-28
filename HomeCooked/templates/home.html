@@ -1,0 +1,264 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+  Home || Homecooked Heaven
+{% endblock %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <section class="hero bg-image d-flex align-items-center justify-content-center text-center text-white" style="background-image: url('{% static 'images/img/bread.jpg' %}'); background-size: cover; background-position: center; height: 500px">
+    <div class="hero-inner">
+      <div class="container">
+        <h1 class="display-4 fw-bold">Homecooked Heaven</h1>
+        <div class="steps">
+          <div class="step-item step1">
+            <h4><span style="color:white;">Bringing Homemade Goodness to Your Door Step.</span></h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- Popular Dishes -->
+  <section class="popular" style="margin-top: 40px;">
+    <div class="m-3 d-flex justify-content-between">
+      <h2 class="display-5">Popular Dishes</h2>
+      <p class="fs-5" style="margin-right: 30px;">All Dishes</p>
+    </div>
+    <div class="row g-3">
+      {% for dish in popular_dishes %}
+        <div class="col-xs-12 col-sm-6 col-md-4 food-item px-4 mb-3">
+          <div class="food-item-wrap">
+            <img src="{{ dish.image.url }}" alt="{{ dish.title }}" class="img-fluid rounded" style="width: 100%; height: 200px; object-fit: cover;" />
+            <div class="content mt-2">
+              <h5><a href="{% url 'restaurant_menu' dish.rest_id.rest_id %}">{{ dish.title }}</a></h5>
+              <div class="product-name" style="height: 70px;">{{ dish.slogan }}</div>
+              <div class="price-btn-block d-flex justify-content-between m-2">
+                <span class="price">₹{{ dish.price }}</span>
+                {% if user.is_authenticated %}
+                  <a href="{% url 'checkout' dish.dish_id %}" class="text-primary">Order Now</a>
+                {% else %}
+                  <a href="{% url 'login' %}" class="text-primary">Order Now</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+
+  <!-- Vendors Specialities -->
+  <section class="vendors-special m-b-30 space-sm mt-4">
+    <p class="text-center" style="font-size:2.5rem; margin-top: 60px;">Enjoy Our Delicious Specialities of Our Home Chefs.<p>
+    <div class="row specialities mt-4">
+      {% for special_dish in vendor_specialties %}
+        <div class="col-lg-4 text-center">
+          <img src="{{ special_dish.image.url }}" class="rounded-circle" width="200" height="200" alt="dish photo" />
+          <h2 style="color: white">{{ special_dish.shop_name }}</h2>
+          <a href="{% url 'restaurant_menu' special_dish.rest_id.rest_id %}"><h4 style="color:#fcfcfc">{{ special_dish.rest_id.shop_name }}</h4></a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+
+  <!-- Menu -->
+  <section>
+    <div class="container">
+      <p class="m-t-20 text-center mt-4" style="font-size:2.5rem">Our Menu</p>
+      <div class="row">
+        <!-- Veg Package -->
+        <div class="col-md-6 text-center">
+          <p class="mb-2" style="font-size: 1.5rem;">Veg Package</p>
+          <div class="accordion" id="veg_accordion">
+            {% for item in veg_menu %}
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="veg_heading{{ forloop.counter }}"><button class="accordion-button collapsed d-flex justify-content-center" data-bs-toggle="collapse" data-bs-target="#veg_collapse{{ forloop.counter }}" aria-expanded="false" aria-controls="veg_collapse{{ forloop.counter }}">{{ item.day }}</button></h2>
+                <div id="veg_collapse{{ forloop.counter }}" class="accordion-collapse collapse" aria-labelledby="veg_heading{{ forloop.counter }}" data-bs-parent="#veg_accordion">
+                  <div class="accordion-body">
+                    <p>
+                      <b>Lunch:</b> {{ item.lunch }}
+                    </p>
+                    <p>
+                      <b>Dinner:</b> {{ item.dinner }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Non-Veg Package -->
+        <div class="col-md-6 text-center">
+          <p class="mb-2" style="font-size: 1.5rem;">Non-Veg Package</p>
+          <div class="accordion" id="non_veg_accordion">
+            {% for item in non_veg_menu %}
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="non_veg_heading{{ forloop.counter }}"><button class="accordion-button collapsed text-center" type="button" data-bs-toggle="collapse" data-bs-target="#non_veg_collapse{{ forloop.counter }}" aria-expanded="false" aria-controls="non_veg_collapse{{ forloop.counter }}">{{ item.day }}</button></h2>
+                <div id="non_veg_collapse{{ forloop.counter }}" class="accordion-collapse collapse" aria-labelledby="non_veg_heading{{ forloop.counter }}" data-bs-parent="#non_veg_accordion">
+                  <div class="accordion-body">
+                    <p>
+                      <b>Lunch:</b> {{ item.lunch }}
+                    </p>
+                    <p>
+                      <b>Dinner:</b> {{ item.dinner }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Subscription Plans -->
+  <section>
+    <p class="text-center m-4" style="font-size:2.5rem">Subscription Plans</p>
+  
+    <div class="container">
+      <div class="row text-center">
+        {% for plan in subscription_plans %}
+          <div class="col-md-3">
+            <div class="card mb-4 rounded-3 shadow-sm h-100 d-flex flex-column">
+              <div class="card-header py-3 d-flex justify-content-center align-items-center text-white" style="height: 150px; background-color: rgb(231, 132, 52);">
+                <h3 class="my-0 sub-text mb-2">{{ plan.name }}</h3>
+                <p>{{ plan.description }}</p>
+              </div>
+              <div class="card-body d-flex flex-column justify-content-between" style="height: 250px;">
+                <h1 class="card-title sub-text mt-4">
+                  <sup>₹</sup>{{ plan.price }}
+                  <small class="fw-light sub-text fs-4"><sup>monthly</sup></small>
+                </h1>
+                <ul class="list-unstyled flex-grow-1">
+                  <li><i class="fa-solid fa-circle-check"></i> Veg and Non-veg options available</li>
+                  <hr />
+                  <li><i class="fa-solid fa-circle-check"></i> Free Home Delivery</li>
+                </ul>
+                {% if user.is_authenticated %}
+                {% comment %} {% url 'subscribe' plan.id %} {% endcomment %}
+                  <a href="{% url 'subscribe' plan.sub_plan_id %}" class="btn btn-lg" style="background-color: rgb(255, 115, 0); color: white;">Subscribe</a>
+                {% else %}
+                  <a href="{% url 'login' %}" class="btn btn-lg" style="background-color: rgb(255, 115, 0); color: white;">Subscribe</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- How It Works -->
+  <section class="container text-center mt-4 py-5" style="background-color: aliceblue;">
+        <h2>Easy to Order</h2>
+        <div class="row mt-4">
+          <!-- Step 1 -->
+          <div class="col-md-4">
+            <div class="icon" data-step="1">
+              <img src="{% static 'images/icons/choose_restaurant.svg' %}" alt="Choose Restaurant" style="width: 80px; height: 80px; object-fit: contain; color: red;"/>
+            </div>
+            <h3>Choose a Restaurant</h3>
+            <p>We’ve got you covered with menus from a variety of delivery restaurants online.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="col-md-4">
+            <div class="icon" data-step="2">
+              <img src="{% static 'images/icons/choose_dish.svg' %}" alt="Choose Dish" style="width: 80px; height: 80px; object-fit: contain;"/>
+            </div>
+            <h3>Choose a Dish</h3>
+            <p>Pick from a variety of delicious meals offered by different restaurants.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="col-md-4">
+            <div class="icon" data-step="3">
+              <img src="{% static 'images/icons/delivery.svg' %}" alt="Delivery" style="width: 80px; height: 80px; object-fit: contain;" />
+            </div>
+            <h3>Pick up or Delivery</h3>
+            <p>Get your food delivered and enjoy your meal!</p>
+          </div>
+
+  </section>
+  
+
+  <!-- Featured Restaurants -->
+  <div class="container row mt-4">
+    <div class="col-sm-4 pull-left">
+      <h4>Featured Restaurants</h4>
+    </div>
+    <div class="col-sm-8 pull-right">
+      <a href="{% url 'all_restaurants' %}">All</a>
+    </div>
+  </div>
+
+
+    <!-- Restaurant Listings -->
+  <section class="container">
+    <div class="row">
+        <!-- Left Column (First 3 restaurants) -->
+        <div class="col-md-6">
+            {% for restaurant in restaurants|slice:":3" %}
+                <div class="row mb-3 restaurant-card d-flex align-items-center">
+                    <div class="col-sm-3 text-center">
+                        <img src="{{ restaurant.rest_image.url }}" alt="Restaurant Logo" class="img-fluid" />
+                    </div>
+                    <div class="col-sm-9">
+                        <h5><a href="{% url 'restaurant_menu' restaurant.rest_id %}">{{ restaurant.shop_name }}</a></h5>
+                        <span>{{ restaurant.address }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Right Column (Next 3 restaurants) -->
+        <div class="col-md-6">
+            {% for restaurant in restaurants|slice:"3:6" %}
+                <div class="row mb-3 restaurant-card d-flex align-items-center">
+                    <div class="col-sm-3 text-center">
+                        <img src="{{ restaurant.rest_image.url }}" alt="Restaurant Logo" class="img-fluid" />
+                    </div>
+                    <div class="col-sm-9">
+                        <h5><a href="{% url 'restaurant_menu' restaurant.rest_id %}"  class="text-decoration-none">{{ restaurant.shop_name }}</a></h5>
+                        <span>{{ restaurant.address }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+  </section>
+  
+  <style>
+      .restaurant-card {
+          min-height: 80px;
+          padding: 10px;
+          text-decoration: : none;
+      }
+  
+      .restaurant-card img {
+        max-height: 80px;
+        object-fit: cover;
+    }
+
+    a {
+      text-decoration: none !important;
+      color: #FF6D00
+    }
+
+    /* .accordion-button {
+      padding-left: 250px;
+    } */
+  </style>
+          
+
+{% endblock %}

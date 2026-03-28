@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+  Edit Profile
+{% endblock %}
+
+{% block content %}
+  <div class="container mt-5">
+    <h2 class="text-center">Edit Profile</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label>First Name:</label>
+        <input type="text" name="first_name" class="form-control" value="{{ customer.first_name }}" />
+      </div>
+
+      <div class="mb-3">
+        <label>Last Name:</label>
+        <input type="text" name="last_name" class="form-control" value="{{ customer.last_name }}" />
+      </div>
+
+      <div class="mb-3">
+        <label>Username:</label>
+        <input type="text" name="username" class="form-control" value="{{ customer.username }}" />
+      </div>
+
+      <div class="mb-3">
+        <label>Email:</label>
+        <input type="email" name="email" class="form-control" value="{{ customer.email }}" />
+      </div>
+
+      <div class="mb-3">
+        <label>Phone:</label>
+        <input type="text" name="telephone" class="form-control" value="{{ customer.telephone }}" />
+      </div>
+
+      <div class="mb-3">
+        <label>Address:</label>
+        <textarea name="address" class="form-control">{{ customer.address }}</textarea>
+      </div>
+
+      <div class="mb-3">
+        <label>Pincode:</label>
+        <input type="text" name="pincode" class="form-control" value="{{ customer.pincode }}" />
+      </div>
+
+      <div class="mb-3">
+        <label>New Password (Optional):</label>
+        <input type="password" name="password" class="form-control" />
+      </div>
+
+      <div class="mb-3">
+        <label>Profile Image:</label>
+        <input type="file" name="profile_image" class="form-control" />
+        {% if customer.profile_image %}
+          <img src="{{ customer.profile_image.url }}" height="100px" class="mt-2" />
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary">Update Profile</button>
+      <a href="{% url 'profile' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

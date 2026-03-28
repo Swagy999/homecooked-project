@@ -1,0 +1,66 @@
+homecooked
+
+menu
+===========
+vegetarian:
+mon: 
+Lunch: Rice, Dal, Veg Curry, Bhaja, Salad
+Dinner: Roti (4 pcs), Chana Masala
+
+Tuesday:
+lunch: Rice, Dal, Veg curry, Chips, Salad 
+dinner: Roti (4pcs), Veg Curry
+
+Wednesday:
+lunch: Rice, Dal, Mushroom Curry, Bhaja, Papad, Salad
+dinner: Roti(4pcs), Mixed Veg Curry
+
+Thursday:
+lunch: Rice, Dal, Paneer, Alu Bharta, Khatta
+dinner:Roti/Paratha/Poori (4pcs), Santula/Mix Curry
+
+Friday:
+lunch: Rice, Dal, Veg Curry, Mix Bhaja, Salad, Papad
+dinner: Roti (4pcs), Veg Tadka
+
+Saturday:
+lunch: Rice, Dal, Veg Curry, Khata, Saga, Baigan Bharta
+dinner: Roti (4pcs), Aloo Matar Curry
+
+Sunday:
+lunch: Jeera Rice/Plain Rice, Dal, Paneer Curry, Mix Bhaja, Dahi Salad
+dinner:Roti (4pcs), Dalma
+
+
+
+
+
+Non-Veg
+=========
+mon: 
+Lunch: Rice, Dal, Veg Curry, Bhaja, Salad
+Dinner: Roti (4 pcs), Chana Masala
+
+Tuesday:
+lunch: Rice, Dal, Mushroom Curry, Bhaja, Papad, Salad
+dinner: Roti(4pcs), Mixed Veg Curry
+
+Wednesday:
+lunch: Rice, Dal, Fish Curry, Chips, Salad
+dinner: Roti/Poori(4pcs), Egg Curry/Bhujia    
+
+Thursday:
+lunch: Rice, Dal, Paneer, Alu Bharta, Khatta
+dinner: Roti/Paratha/Poori (4pcs), Santula/Mix Curry
+
+Friday:
+lunch: Rice, Dal, Chicken Curry, Mix Bhaja, Salad, Papad
+dinner: Roti (4pcs), Egg Tadka
+
+Saturday:
+lunch: Rice, Dal, Veg Curry, Khata, Saga, Baigan Bharta
+dinner: Roti (4pcs), Aloo Matar Curry
+
+Sunday
+lunch: Jeera Rice/Plain Rice, Dal, Egg Curry, Mix Bhaja, Dahi Salad
+dinner: Roti (4pcs), Chingudi Dalma

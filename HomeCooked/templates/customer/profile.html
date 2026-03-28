@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+Customer Profile
+{% endblock %}
+
+{% block content %}
+
+    <style>
+        .box { display: flex; justify-content: center; margin: 70px 0px; height: 380px; }
+        .card { border-radius: 5px; box-shadow: 0 1px 20px 0 rgba(69, 90, 100, 0.08); width: 55rem; }
+        .bg-c-lite-green { background: linear-gradient(to right, #ee5a6f, #f29263); height: 100%; }
+        .text-muted { color: #919aa3 !important; }
+    </style>
+
+    <div class="box">
+        <div class="row card">
+            <div class="col-sm-4 bg-c-lite-green">
+                <div class="text-white text-center" style="margin-top: 80px;">
+                    <div class="mb-3">
+                        <img src="{{ customer.profile_image.url }}" height="200px" alt="User Profile Image">
+                    </div>
+                    <h6>{{ customer.username }}</h6>
+                </div>
+            </div>
+            <div class="col-sm-8 pl-3 my-4 m-lg-4">
+                <div class="row" style="margin-top: 30px;">
+                    <div class="col-sm-6">
+                        <h6>Name</h6>
+                        <h6 class="text-muted mb-1">{{ customer.first_name }} {{ customer.last_name }}</h6>
+                    </div>
+                    <div class="col-sm-6">
+                        <h6>Phone</h6>
+                        <h6 class="text-muted mb-1">{{ customer.telephone }}</h6>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <h6>Email</h6>
+                        <h6 class="text-muted mb-1">{{ customer.email }}</h6>
+                    </div>
+                    <div class="col-sm-6">
+                        <h6>Address</h6>
+                        <h6 class="text-muted mb-1">{{ customer.address }}, {{ customer.pincode }}</h6>
+                    </div>
+                </div>
+                <a href="{% url 'edit_profile' %}" class="btn btn-secondary mb-1 mt-2">Edit Profile</a>
+                <a href="{% url 'my_orders' %}" class="btn btn-success mb-1 mt-2">My Orders</a>
+
+                <h4 class="p-2">Plan</h4>
+                {% if subscriptions %}
+                    {% for subscription in subscriptions %}
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <h6>Type</h6>
+                                <h6 class="text-muted mb-1">{{ subscription.plan.name }}</h6>
+                            </div>
+                            <div class="col-sm-6">
+                                <h6>Status</h6>
+                                <h6 class="text-muted mb-1">{{ subscription.status }}</h6>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <h6>Start</h6>
+                                <h6 class="text-muted mb-1">{{ subscription.start_date }}</h6>
+                            </div>
+                            <div class="col-sm-6">
+                                <h6>End</h6>
+                                <h6 class="text-muted mb-1">{{ subscription.end_date }}</h6>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No subscription details found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

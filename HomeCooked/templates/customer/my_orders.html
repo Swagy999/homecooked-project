@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+My Orders
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <h2>My Orders</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Dish</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>order date</th>
+                <th>status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr data-id="{{ dish.id }}">
+                <td><img src="{{ order.dish.image.url }}" alt="{{ order.dish.title }}" width="50"></td>
+                <td>{{ order.dish.title }}</td>
+                <td class="unit-price">{{ order.price }}</td>
+                <td class="quantity">{{ order.quantity }}</td>
+                <td class="total-price">{{ order.order_date }}</td>
+                <td>{{ order.status.order_status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+
+
+
+{% endblock %}

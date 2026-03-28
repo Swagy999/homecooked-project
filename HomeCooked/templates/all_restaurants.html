@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+  All Vendors
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">All Vendors</h2>
+
+    <!-- Search Form -->
+    <form method="GET" action="" class="w-75 m-lg-auto">
+        <div class="input-group mb-4">
+            <input type="text" name="q" class="form-control" placeholder="Search by name or pincode..." value="{{ request.GET.q }}">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <div class="row">
+        {% for restaurant in restaurants %}
+        <div class="col-12 mb-3">
+            <div class="card p-3 d-flex flex-row align-items-center shadow">
+                
+                <img src="{{ restaurant.rest_image.url }}" alt="{{ restaurant.shop_name }}" class="rounded" width="150" height="150" style="object-fit: cover;">
+                <div class="ms-3 flex-grow-1">
+                    <h5 class="mb-1">{{ restaurant.shop_name }}</h5>
+                    <p class="mb-1 text-muted">{{ restaurant.address }}</p>
+                    <p class="mb-0">⭐ 4/5</p>
+                </div>
+
+                {% comment %} <a class="btn btn-primary">View Menu</a> {% endcomment %}
+                <a href="{% url 'restaurant_menu' restaurant.rest_id %}" class="btn btn-primary">View Menu</a>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No restaurants available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
